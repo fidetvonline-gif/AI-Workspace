@@ -1,0 +1,6 @@
+{
+  "name": "AI Workspace",
+  "description": "Multi-model AI agent platform for managing AI providers, custom agents, projects, tasks, and document analysis.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

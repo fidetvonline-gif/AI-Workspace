@@ -1,0 +1,148 @@
+{
+  "user": {
+    "id": "usr_1",
+    "name": "Fidelis Sibe",
+    "email": "fidelissibe@gmail.com",
+    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+    "role": "superadmin"
+  },
+  "providerKeys": {
+    "googleKey": "",
+    "anthropicKey": "sk-Lps83aOJz6InU9xCaGteXlo07qDkdXV74ahkLTJh6Mfw4qxJ"
+  },
+  "providers": [
+    {
+      "id": "google",
+      "name": "Google Gemini",
+      "status": "connected",
+      "hasKey": true,
+      "models": [
+        {
+          "id": "gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "provider": "google",
+          "description": "High speed, multimodal intelligence for daily reasoning and execution.",
+          "contextWindow": "1,000,000 tokens",
+          "recommendedFor": "Fast general tasks, quick chat, document summary"
+        },
+        {
+          "id": "gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro",
+          "provider": "google",
+          "description": "Deep reasoning, advanced coding, complex research and multi-step logic.",
+          "contextWindow": "2,000,000 tokens",
+          "recommendedFor": "Complex coding, deep research, mathematical reasoning",
+          "isPaidKeyRequired": true
+        }
+      ],
+      "updatedAt": "2026-08-07T22:37:30.579Z"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI (ChatGPT)",
+      "status": "disconnected",
+      "hasKey": false,
+      "models": [
+        {
+          "id": "gpt-4o",
+          "name": "GPT-4o",
+          "provider": "openai",
+          "description": "Flagship high-intelligence multimodal model by OpenAI.",
+          "contextWindow": "128,000 tokens",
+          "recommendedFor": "General problem solving, creative writing, vision"
+        },
+        {
+          "id": "gpt-4o-mini",
+          "name": "GPT-4o Mini",
+          "provider": "openai",
+          "description": "Fast, lightweight model for everyday conversational tasks.",
+          "contextWindow": "128,000 tokens",
+          "recommendedFor": "Speed, low cost, simple logic"
+        },
+        {
+          "id": "gpt-5-preview",
+          "name": "GPT-5 Agentic Reasoning",
+          "provider": "openai",
+          "description": "Advanced autonomous reasoning engine for complex agent tool calling.",
+          "contextWindow": "256,000 tokens",
+          "recommendedFor": "Deep agentic tasks and long multi-step workflows"
+        }
+      ],
+      "updatedAt": "2026-08-07T22:37:30.577Z"
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic (Claude)",
+      "status": "connected",
+      "hasKey": true,
+      "models": [
+        {
+          "id": "claude-3-5-sonnet",
+          "name": "Claude 3.5 Sonnet",
+          "provider": "anthropic",
+          "description": "Industry leading benchmark for code generation, nuance, and structured analysis.",
+          "contextWindow": "200,000 tokens",
+          "recommendedFor": "Software engineering, nuanced writing, document analysis"
+        },
+        {
+          "id": "claude-3-7-sonnet",
+          "name": "Claude 3.7 Hybrid Reasoning",
+          "provider": "anthropic",
+          "description": "Combines instantaneous answers with extended hybrid reasoning thinking process.",
+          "contextWindow": "200,000 tokens",
+          "recommendedFor": "Complex architecture, logic puzzles, heavy refactoring"
+        },
+        {
+          "id": "claude-3-opus",
+          "name": "Claude 3 Opus",
+          "provider": "anthropic",
+          "description": "Deep analytical intelligence for top-tier writing and complex strategy.",
+          "contextWindow": "200,000 tokens",
+          "recommendedFor": "Strategic analysis, high-level writing"
+        }
+      ],
+      "updatedAt": "2026-08-07T22:45:04.975Z"
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter (Multi-Provider)",
+      "status": "disconnected",
+      "hasKey": false,
+      "models": [
+        {
+          "id": "deepseek-r1",
+          "name": "DeepSeek R1",
+          "provider": "openrouter",
+          "description": "Open-weights reasoning model specializing in math and step-by-step logic.",
+          "contextWindow": "128,000 tokens",
+          "recommendedFor": "Reasoning, algorithmic problems"
+        }
+      ],
+      "updatedAt": "2026-08-07T22:37:30.577Z"
+    }
+  ],
+  "agents": [],
+  "projects": [],
+  "files": [],
+  "conversations": [
+    {
+      "title": "hi",
+      "agentId": "agent_general",
+      "modelId": "gemini-3.6-flash",
+      "messages": [],
+      "id": "conv_1786145253519",
+      "createdAt": "2026-08-07T23:27:33.519Z",
+      "updatedAt": "2026-08-07T23:27:33.519Z"
+    },
+    {
+      "title": "New AI Conversation",
+      "agentId": "agent_general",
+      "modelId": "gemini-3.6-flash",
+      "messages": [],
+      "id": "conv_1786142508408",
+      "createdAt": "2026-08-07T22:41:48.408Z",
+      "updatedAt": "2026-08-07T22:41:48.408Z"
+    }
+  ],
+  "tasks": []
+}
