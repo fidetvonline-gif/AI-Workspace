@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   FolderKanban,
   Plus,
@@ -47,6 +47,36 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
   const [color, setColor] = useState('#3b82f6');
 
   const colorOptions = ['#3b82f6', '#8b5cf6', '#10b981', '#f59e0b', '#ec4899', '#06b6d4'];
+
+  const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
+
+  useEffect(() => {
+    if (!editingProject || !isModalOpen) return;
+
+    const hasChanges = 
+      name !== editingProject.name ||
+      description !== editingProject.description ||
+      instructions !== editingProject.instructions ||
+      color !== editingProject.color;
+
+    if (!hasChanges) {
+      setSaveStatus('idle');
+      return;
+    }
+
+    setSaveStatus('saving');
+    const timer = setTimeout(async () => {
+      await onUpdateProject(editingProject.id, {
+        name,
+        description,
+        instructions,
+        color,
+      });
+      setSaveStatus('saved');
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [name, description, instructions, color, editingProject, isModalOpen, onUpdateProject]);
 
   const handleOpenCreateModal = () => {
     setEditingProject(null);
@@ -333,20 +363,32 @@ export const ProjectsView: React.FC<ProjectsViewProps> = ({
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-zinc-800 flex items-center justify-end gap-3">
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-zinc-800 text-zinc-300 font-medium hover:bg-zinc-700"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-medium shadow-md border border-indigo-500/30"
-                >
-                  {editingProject ? 'Save Changes' : 'Create Project'}
-                </button>
+              <div className="pt-3 border-t border-zinc-800 flex items-center justify-between gap-3">
+                <div className="text-zinc-400">
+                  {editingProject && (
+                    <span className="flex items-center gap-2">
+                      {saveStatus === 'saving' && <span className="animate-pulse">Saving...</span>}
+                      {saveStatus === 'saved' && <span className="text-green-400">Saved</span>}
+                    </span>
+                  )}
+                </div>
+                <div className="flex gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setIsModalOpen(false)}
+                    className="px-4 py-2 rounded-xl bg-zinc-800 text-zinc-300 font-medium hover:bg-zinc-700"
+                  >
+                    {editingProject ? 'Close' : 'Cancel'}
+                  </button>
+                  {!editingProject && (
+                    <button
+                      type="submit"
+                      className="px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-medium shadow-md border border-indigo-500/30"
+                    >
+                      Create Project
+                    </button>
+                  )}
+                </div>
               </div>
             </form>
           </div>

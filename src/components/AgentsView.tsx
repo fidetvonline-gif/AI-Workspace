@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Bot,
   Plus,
@@ -56,6 +56,46 @@ export const AgentsView: React.FC<AgentsViewProps> = ({
   });
 
   const categories = ['All', 'Engineering', 'Research', 'Content', 'Analytics', 'General', 'Custom'];
+
+  const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
+
+  useEffect(() => {
+    if (!editingAgent || !isModalOpen) return;
+
+    const hasChanges = 
+      name !== editingAgent.name ||
+      description !== editingAgent.description ||
+      systemInstruction !== editingAgent.systemInstruction ||
+      defaultModel !== editingAgent.defaultModel ||
+      temperature !== editingAgent.temperature ||
+      category !== editingAgent.category ||
+      JSON.stringify(tools) !== JSON.stringify(editingAgent.tools);
+
+    if (!hasChanges) {
+      setSaveStatus('idle');
+      return;
+    }
+
+    setSaveStatus('saving');
+    const timer = setTimeout(async () => {
+      const matchedModel = models.find((m) => m.id === defaultModel);
+      const provider = matchedModel?.provider || 'google';
+
+      await onUpdateAgent(editingAgent.id, {
+        name,
+        description,
+        systemInstruction,
+        defaultModel,
+        provider,
+        temperature,
+        category,
+        tools,
+      });
+      setSaveStatus('saved');
+    }, 1000);
+
+    return () => clearTimeout(timer);
+  }, [name, description, systemInstruction, defaultModel, temperature, category, tools, editingAgent, isModalOpen, onUpdateAgent, models]);
 
   const filteredAgents =
     selectedCategory === 'All'
@@ -394,20 +434,32 @@ export const AgentsView: React.FC<AgentsViewProps> = ({
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-zinc-800 flex items-center justify-end gap-3">
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-zinc-800 text-zinc-300 font-medium hover:bg-zinc-700"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-medium shadow-md border border-indigo-500/30"
-                >
-                  {editingAgent ? 'Save Agent Changes' : 'Create Agent'}
-                </button>
+              <div className="pt-3 border-t border-zinc-800 flex items-center justify-between gap-3">
+                <div className="text-zinc-400">
+                  {editingAgent && (
+                    <span className="flex items-center gap-2">
+                      {saveStatus === 'saving' && <span className="animate-pulse">Saving...</span>}
+                      {saveStatus === 'saved' && <span className="text-green-400">Saved</span>}
+                    </span>
+                  )}
+                </div>
+                <div className="flex gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setIsModalOpen(false)}
+                    className="px-4 py-2 rounded-xl bg-zinc-800 text-zinc-300 font-medium hover:bg-zinc-700"
+                  >
+                    {editingAgent ? 'Close' : 'Cancel'}
+                  </button>
+                  {!editingAgent && (
+                    <button
+                      type="submit"
+                      className="px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-medium shadow-md border border-indigo-500/30"
+                    >
+                      Create Agent
+                    </button>
+                  )}
+                </div>
               </div>
             </form>
           </div>

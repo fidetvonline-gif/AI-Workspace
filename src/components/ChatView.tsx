@@ -86,6 +86,28 @@ export const ChatView: React.FC<ChatViewProps> = ({
     }
   }, [conversation]);
 
+  // Draft persistence
+  useEffect(() => {
+    const convId = conversation?.id || 'new';
+    const draftKey = `chat_draft_${convId}`;
+    const savedDraft = localStorage.getItem(draftKey);
+    if (savedDraft) {
+      setPrompt(savedDraft);
+    } else {
+      setPrompt('');
+    }
+  }, [conversation?.id]);
+
+  useEffect(() => {
+    const convId = conversation?.id || 'new';
+    const draftKey = `chat_draft_${convId}`;
+    if (prompt.trim() !== '') {
+      localStorage.setItem(draftKey, prompt);
+    } else {
+      localStorage.removeItem(draftKey);
+    }
+  }, [prompt, conversation?.id]);
+
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [conversation?.messages, isSending]);

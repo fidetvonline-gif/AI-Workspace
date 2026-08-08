@@ -8,7 +8,9 @@
   },
   "providerKeys": {
     "googleKey": "",
-    "anthropicKey": "sk-Lps83aOJz6InU9xCaGteXlo07qDkdXV74ahkLTJh6Mfw4qxJ"
+    "anthropicKey": "sk-DgNknu6W5ke7H6HB9sIJ9plU7W74VbN1xng7dJsb6sUWwRcz",
+    "openaiKey": "sk-DgNknu6W5ke7H6HB9sIJ9plU7W74VbN1xng7dJsb6sUWwRcz",
+    "openrouterKey": "sk-DgNknu6W5ke7H6HB9sIJ9plU7W74VbN1xng7dJsb6sUWwRcz"
   },
   "providers": [
     {
@@ -40,8 +42,8 @@
     {
       "id": "openai",
       "name": "OpenAI (ChatGPT)",
-      "status": "disconnected",
-      "hasKey": false,
+      "status": "connected",
+      "hasKey": true,
       "models": [
         {
           "id": "gpt-4o",
@@ -68,7 +70,7 @@
           "recommendedFor": "Deep agentic tasks and long multi-step workflows"
         }
       ],
-      "updatedAt": "2026-08-07T22:37:30.577Z"
+      "updatedAt": "2026-08-08T18:19:17.856Z"
     },
     {
       "id": "anthropic",
@@ -101,13 +103,13 @@
           "recommendedFor": "Strategic analysis, high-level writing"
         }
       ],
-      "updatedAt": "2026-08-07T22:45:04.975Z"
+      "updatedAt": "2026-08-08T17:57:57.966Z"
     },
     {
       "id": "openrouter",
       "name": "OpenRouter (Multi-Provider)",
-      "status": "disconnected",
-      "hasKey": false,
+      "status": "connected",
+      "hasKey": true,
       "models": [
         {
           "id": "deepseek-r1",
@@ -118,7 +120,7 @@
           "recommendedFor": "Reasoning, algorithmic problems"
         }
       ],
-      "updatedAt": "2026-08-07T22:37:30.577Z"
+      "updatedAt": "2026-08-08T18:19:24.412Z"
     }
   ],
   "agents": [],
